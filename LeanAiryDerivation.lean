@@ -3,3 +3,13 @@ import LeanAiryDerivation.Center
 import LeanAiryDerivation.Preparation
 import LeanAiryDerivation.Dispersion
 import LeanAiryDerivation.Detector
+import LeanAiryDerivation.Aperture
+import LeanAiryDerivation.ApertureChart
+import LeanAiryDerivation.Chart
+import LeanAiryDerivation.Contrast
+import LeanAiryDerivation.FiniteBand
+import LeanAiryDerivation.RootApprox
+import LeanAiryDerivation.Witness
+import LeanAiryDerivation.WitnessInterior
+import LeanAiryDerivation.WitnessSupport
+import LeanAiryDerivation.WitnessCertificate

@@ -2,15 +2,15 @@
 
 1. **Parabolic comparison profile.** Complete the cube in the finite Fourier integral. Bound both tails and pass to the oscillatory Airy profile. The resulting comparison is quantitative on each resolved position and time window.
 2. **A normalizable C19 preparation and stationary center.** Multiply a torus aperture by the periodic cubic phase. Preserve its spectral power and apply the exact native Ehrenfest law to the same spectrum. Even power cancels the integrated group velocity.
-3. **A resolved native lobe.** Use one aperture and one stable time step. Prove a positive contrast around a chosen reference lobe and bound the actual site amplitudes at three equally spaced ticks. The required error, scan coverage and spatial resolution are explicit in the detector theorem. This stage remains open.
+3. **The resolved native lobe.** `explicit_witness` certifies one aperture at three equally spaced ticks. The aperture is flat on a central Fourier box, and its compact taper lies in a slightly larger box. The fixed scan includes the three translated reference-origin sites. The certified native amplitude error and two-sided Airy contrast place every measured maximum within the corresponding parabolic window. The three windows imply positive second difference.
 
-## Red-team findings
+## Red-team checks
 
-- The shift by the square of the slow time comes from the cubic phase and quadratic comparison dispersion. Exact C19 propagation uses the native root. A one-step root bound controls phase substitution, and a separate aperture and Fourier-measure estimate must connect the resulting integral to the Airy template.
-- The stationary center is the normalized first moment of the actual infinite-lattice intensity. Its proof uses the same native spectrum supplied to the detector theorem, with no replacement center or periodic wrapping.
-- The detector uses site maxima over a finite scan with a resolved contrast margin. The theorem requires gap exceeding twice the amplitude error plus the sampling loss. It also requires spatial uncertainty small enough to certify the sign of the second difference. Choosing a site from the ideal reference alone cannot pass this check.
-- A constant aperture gives a nonzero cubic-phase example for the center result. It does not supply the finite-aperture Airy detector witness.
-- The result uses the free transverse tangent sector. Claims of exact shape preservation at finite spacing, unlimited acceleration, or nonlinear particle motion would require separate theorems.
+- `native_parabolic_root` bounds the phase departure of the exact centered characteristic root. Three applications of the axial group-velocity bound account for the full C19 momentum vector.
+- `witness_inside` includes the root error, the cubic sine-chart error and the transverse phase error from one aperture. `gain_shell_size` supplies a separate taper contribution and `explicit_cutoff_readout` supplies the Airy cutoff contribution.
+- The stationary center is the normalized first moment of the native infinite-lattice intensity. Both readouts use `witnessPacket` and the same centered history.
+- The fixed scan takes its maxima from native site intensities. The proof uses an analytic error bound across the scan and the finiteness of the scan to obtain actual maximizers.
+- The certified cadence is 4096 · 10^60 ticks. The result concerns the free transverse branch and these three observations.
 
 ## Existing proof reuse
 

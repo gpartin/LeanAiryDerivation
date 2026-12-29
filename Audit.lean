@@ -24,3 +24,6 @@ run_cmd do
 #print axioms C19Airy.same_packet_tick_readout
 #print axioms C19Airy.airyProfile_bright_at_origin
 #print axioms C19Airy.unit_cubic_fixed_center
+#print axioms C19Airy.native_parabolic_root
+#print axioms C19Airy.witness_cutoff_match
+#print axioms C19Airy.explicit_witness

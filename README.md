@@ -1,6 +1,6 @@
 # Airy wave packets and the C19 Ehrenfest center
 
-This formalization follows the free Airy profile of [Berry and Balazs, *Nonspreading wave packets*](https://doi.org/10.1119/1.11855). It is an in-progress derivation of the corresponding observation on the infinite C19 lattice.
+This formalization follows the free Airy profile of [Berry and Balazs, *Nonspreading wave packets*](https://doi.org/10.1119/1.11855). The explicit witness certifies the corresponding observation on the infinite C19 lattice.
 
 ## Results
 
@@ -9,9 +9,11 @@ This formalization follows the free Airy profile of [Berry and Balazs, *Nonsprea
 - `packet_phase_substitution` bounds the change in every site amplitude when the exact centered C19 characteristic root is replaced by a comparison phase with a certified one-step error on the occupied spectrum.
 - `same_packet_tick_readout` combines exact C19 evolution and the fixed center with a detector implication. If a single packet meets the profile error and detector coverage bounds and the Airy lobe clears the contrast budget at three equally spaced ticks, the three measured peak positions have positive second difference.
 
-## Remaining obligation
+## Certified native witness
 
-Construct one explicit smooth aperture and certify its site-amplitude and lobe-contrast budgets over the same native detector windows. The continuum Airy integral supplies the comparison shape. The native detector theorem exposes the one-packet hypotheses rather than assuming that the ideal oscillatory Airy profile is a normalizable C19 packet. The branch is the free transverse tangent of the C19Core action.
+`explicit_witness` uses one smooth compact spectral aperture with even power and a periodic cubic phase. The C19 intensity center is exactly stationary on all three axes at every tick. On a fixed axial scan, the three intensity maxima at ticks 0, N and 2N have strictly positive second difference, where N = 4096 · 10^60. The large cadence comes from a conservative analytic scale choice.
+
+The proof bounds the difference between the exact native Fourier readout and the truncated Airy comparison over the entire scan. The bounds cover native dispersion, the cubic sine-chart error, transverse dispersion, the finite integral cutoff, and the taper shell. The detector gain is the reciprocal comparison normalization and is common to all sites and ticks. The proof is scoped to the free transverse tangent of C19Core.
 
 ## Verification
 

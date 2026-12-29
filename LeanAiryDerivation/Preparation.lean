@@ -49,7 +49,7 @@ theorem periodicCubic_weight (a : Fin 3) (strength : ℝ) (A : Spectrum) :
   unfold weight
   simp_rw [periodicCubic_power]
 
-private theorem character_along (a b : Fin 3) (t : ℝ) (x : Torus) :
+theorem character_along (a b : Fin 3) (t : ℝ) (x : Torus) :
     HasDerivAt (fun u => axisCharacter a (axisShift b u x))
       (axisCharacter a (axisShift b t x) *
         (Complex.I * ((2*Real.pi*(((Pi.single a (1 : ℤ) : Fin 3 → ℤ) b : ℤ) : ℝ) : ℝ) : ℂ))) t := by
@@ -65,9 +65,11 @@ private theorem character_along (a b : Fin 3) (t : ℝ) (x : Torus) :
   simp_rw [he]
   convert (((Complex.ofRealCLM.hasDerivAt (x := t)).const_mul k).cexp).const_mul
     (axisCharacter a x) using 1
-  change axisCharacter a x * Complex.exp (k * (t : ℂ)) * k = _
-  simp only [Complex.ofRealCLM_apply, Complex.ofReal_one, mul_one]
-  ring
+  · funext u
+    rw [Complex.ofRealCLM_apply]
+  · change axisCharacter a x * Complex.exp (k * (t : ℂ)) * k = _
+    simp only [Complex.ofRealCLM_apply, Complex.ofReal_one, mul_one]
+    ring
 
 /-- Regularity needed for the literal first moment is preserved by the
 periodic cubic preparation, along any of the three spatial axes. -/

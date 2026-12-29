@@ -66,21 +66,20 @@ private theorem kernel_derivative (y q : ℝ) :
   unfold airyKernel phase
   simpa using (hc.ofReal_comp.const_mul I).cexp
 
-/-- Nonstationary Airy tail, from one integration by parts. The bound
-is independent of the upper endpoint. -/
-theorem positive_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
-    (hy : 0 < a^2+y) :
-    ‖∫ q in a..b, airyKernel y q‖ ≤ 2/(a^2+y) := by
+/-- Integration by parts on a nonstationary positive-momentum interval.
+The inverse phase derivative decreases throughout either side of a stationary point. -/
+theorem nonstationary_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hp : ∀ q ∈ Icc a b, q^2+y ≠ 0) :
+    ‖∫ q in a..b, airyKernel y q‖ ≤
+      |(b^2+y)⁻¹| + |(a^2+y)⁻¹| + ((a^2+y)⁻¹ - (b^2+y)⁻¹) := by
   let w := fun q : ℝ => (q^2+y)⁻¹
   let r := fun q : ℝ => 2*q/(q^2+y)^2
   let g := fun q : ℝ => (-I) * (w q : ℂ)
   let f := airyKernel y
-  have hp (q : ℝ) (hq : q ∈ Icc a b) : 0 < q^2+y := by
-    nlinarith only [pow_le_pow_left₀ ha hq.1 2, hy]
   have hw (q : ℝ) (hq : q ∈ Icc a b) : HasDerivAt w (-(r q)) q := by
     have hbase : HasDerivAt (fun x : ℝ => x^2+y) (2*q) q := by
       simpa using ((hasDerivAt_id q).pow 2).add_const y
-    convert hbase.inv (hp q hq).ne' using 1
+    convert hbase.inv (hp q hq) using 1
     simp [r, div_eq_mul_inv]
   have hg (q : ℝ) (hq : q ∈ Icc a b) :
       HasDerivAt g ((-I) * ((-(r q) : ℝ) : ℂ)) q :=
@@ -89,12 +88,12 @@ theorem positive_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     apply ((continuous_const : Continuous (fun _ : ℝ => (2 : ℝ))).mul continuous_id).continuousOn.div
       ((continuous_id.pow 2 |>.add continuous_const).pow 2).continuousOn
     intro q hq
-    exact pow_ne_zero _ (hp q hq).ne'
+    exact pow_ne_zero _ (hp q hq)
   have hfc : Continuous f := continuous_kernel y
   have hu : [[a,b]] = Icc a b := uIcc_of_le hab
   have hterm (q : ℝ) (hq : q ∈ Icc a b) :
       (f q * (I * ((q^2+y : ℝ) : ℂ))) * g q = f q := by
-    have hn : ((q^2+y : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr (hp q hq).ne'
+    have hn : ((q^2+y : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr (hp q hq)
     have hh : (I * ((q^2+y : ℝ) : ℂ)) * g q = 1 := by
       unfold g w
       rw [ofReal_inv]
@@ -124,10 +123,9 @@ theorem positive_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
       (ContinuousOn.intervalIntegrable_of_Icc hab hrc.neg)
     rw [intervalIntegral.integral_neg] at hh
     linarith
-  have hgn (q : ℝ) (hq : q ∈ Icc a b) : ‖g q‖ = w q := by
-    change ‖(-I) * ((w q : ℝ) : ℂ)‖ = w q
-    rw [norm_mul, norm_neg, norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (inv_pos.2 (hp q hq))]
+  have hgn (q : ℝ) : ‖g q‖ = |w q| := by
+    change ‖(-I) * ((w q : ℝ) : ℂ)‖ = |w q|
+    rw [norm_mul, norm_neg, norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
   have hRn : ‖∫ q in a..b, f q * ((-I) * ((-(r q) : ℝ) : ℂ))‖ ≤ w a-w b := by
     rw [← hrI]
     refine (intervalIntegral.norm_integral_le_integral_norm hab).trans_eq ?_
@@ -142,11 +140,34 @@ theorem positive_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
       ∫ q in a..b, f q * ((-I) * ((-(r q) : ℝ) : ℂ)) := eq_sub_of_add_eq hpInt
   rw [hdiff]
   refine (norm_sub_le ..).trans ((add_le_add (norm_sub_le ..) hRn).trans ?_)
-  have hend (q : ℝ) (hq : q ∈ Icc a b) : ‖f q*g q‖ = w q := by
-    rw [norm_mul, show ‖f q‖ = 1 from norm_phase _, one_mul, hgn q hq]
-  rw [hend a ⟨le_rfl, hab⟩, hend b ⟨hab, le_rfl⟩]
-  simp only [w, div_eq_mul_inv]
-  linarith
+  have hend (q : ℝ) : ‖f q*g q‖ = |w q| := by
+    rw [norm_mul, show ‖f q‖ = 1 from norm_phase _, one_mul, hgn q]
+  rw [hend a, hend b]
+
+/-- Nonstationary Airy tail above the stationary momentum. -/
+theorem positive_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hy : 0 < a^2+y) :
+    ‖∫ q in a..b, airyKernel y q‖ ≤ 2/(a^2+y) := by
+  have h (q : ℝ) (hq : q ∈ Icc a b) : 0 < q^2+y := by
+    nlinarith only [pow_le_pow_left₀ ha hq.1 2, hy]
+  refine (nonstationary_tail_bound ha hab (fun q hq => (h q hq).ne')).trans ?_
+  rw [abs_of_pos (inv_pos.2 (h b ⟨hab, le_rfl⟩)), abs_of_pos (inv_pos.2 hy)]
+  rw [div_eq_mul_inv]
+  ring_nf
+  rfl
+
+/-- Nonstationary Airy segment below the stationary momentum. -/
+theorem before_stationary_tail_bound {y a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hy : b^2+y < 0) :
+    ‖∫ q in a..b, airyKernel y q‖ ≤ 2/(-(b^2+y)) := by
+  have h (q : ℝ) (hq : q ∈ Icc a b) : q^2+y < 0 := by
+    have hqb := pow_le_pow_left₀ (ha.trans hq.1) hq.2 2
+    linarith
+  refine (nonstationary_tail_bound ha hab (fun q hq => (h q hq).ne)).trans ?_
+  rw [abs_of_neg (inv_lt_zero'.2 hy), abs_of_neg (inv_lt_zero'.2 (h a ⟨le_rfl, hab⟩))]
+  rw [div_eq_mul_inv, inv_neg]
+  ring_nf
+  rfl
 
 open scoped ComplexConjugate
 
