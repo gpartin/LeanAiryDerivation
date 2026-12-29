@@ -1,0 +1,15 @@
+name = "LeanAiryDerivation"
+defaultTargets = ["LeanAiryDerivation"]
+
+[[lean_lib]]
+name = "LeanAiryDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+
+[[require]]
+name = "LeanEhrenfestDerivation"
+git = "https://github.com/gpartin/LeanEhrenfestDerivation.git"
+rev = "049346ea26f5c6586df445a10e1ab30d898239d9"
