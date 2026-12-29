@@ -1,0 +1,16 @@
+{
+  "id": 25766904,
+  "doi": "10.5281/zenodo.25766904",
+  "title": "An Accelerating Peak with a Stationary Intensity Center on a Reciprocal Cubic Lattice: A finite-aperture Airy comparison and a three-tick native witness in Lean 4",
+  "repo": "LeanAiryDerivation",
+  "files": {
+    "AiryWavePackets.pdf": "61169201e8cd009bbc663e3446167c0c",
+    "AiryWavePackets.tex": "9ec19ea66d6f3ce2149d302ac31d422b",
+    "AiryWavePackets-illustration.png": "b0b1623a31d7ca00c6550c7c91412757"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25766904",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25766903",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
