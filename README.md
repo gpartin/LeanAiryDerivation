@@ -20,3 +20,9 @@ The proof bounds the difference between the exact native Fourier readout and the
 Run `python -X utf8 verify.py` with the Lean toolchain from `lean-toolchain`. The audit loads the entire owner library and inspects every compiled owner declaration. Its foundation allowlist is `propext`, `Classical.choice`, and `Quot.sound`.
 
 C19Core is pinned at `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. Ehrenfest is pinned at `049346ea26f5c6586df445a10e1ab30d898239d9`. The derivation is analytical and uses no simulations.
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766904) and [concept DOI](https://doi.org/10.5281/zenodo.25766903).
+- [Manuscript archive](paper/README.md).
+- [LeanPool submission #1768](https://github.com/LeanPool/lean-pool/pull/1768) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.

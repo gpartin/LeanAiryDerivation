@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Submitted Lean proof; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={An Accelerating Peak with a Stationary Intensity Center on a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{An Accelerating Peak with a Stationary Intensity Center on a Reciprocal Cubic Lattice}\\[4pt]\large A finite-aperture Airy comparison and a three-tick native witness in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+A truncated cubic Fourier integral is compared with a parabolically translated Airy profile using an explicit tail bound. A particular finite-band, smooth-aperture native transverse packet has a strictly positive weight and an intensity center that remains fixed for every native tick and direction. On a fixed finite detector scan at three specified ticks, a uniform amplitude comparison supports a certificate that detector-maximizing sites can be chosen with positive second difference in one coordinate. The peak motion and stationary intensity center are different observables. The result is a constructed free-sector witness, not a claim of material acceleration or arbitrary nonlinear dynamics. LeanPool review is pending at publication.
+\end{abstract}
+\noindent\textbf{Keywords:} Airy wave packet; Fourier phase; centroid; detector maximum; finite aperture; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{The Airy comparison}
+The cubic-phase reference integral is
+\[
+ F_R(t,x)=\int_{-R}^{R}\exp\left(\ii(q^3/3+tq^2+xq)\right)\,dq .
+\]
+The formal Airy profile \(\mathcal A(y)\) is defined by the symmetric-cutoff limit. Completing the cubic via a shift of the integration variable gives the phase factor and the translated argument. The submitted result \code{problem\_freeTruncation\_airy\_error} makes the comparison quantitative: when \(0\le t\le R\) and \((R-t)^2+y>0\),
+\[
+ \left|F_R(t,y+t^2)-e^{\ii(2t^3/3-t(y+t^2))}
+ \mathcal A(y)\right|\le \frac{8}{(R-t)^2+y}.
+\]
+This recalls the classic parabolic Airy profile \cite{comparison}, but the comparison uses truncation with a stated error rather than treating the ideal profile as a finite-energy packet.
+ 
+\section{One explicit finite native packet}
+The formal witness uses a smooth, compact spectral aperture prepared in the free transverse branch of the source-defined native update. Its fixed scale is \(m=10^{20}\) (a scale parameter, not a particle mass), native time step \(h=19/(6m)\), and stride \(N=4096m^3\). Three examined native ticks are \(0,N,2N\). The aperture extends to radius \(65536/m\) in the primary direction and \(1/m^2\) transversely, with explicit smoothing edges in the code. The scan is a finite collection of axis sites, with primary coordinate mapped to the reference coordinate through division by \(m\).
+ 
+At each \(j=0,1,2\), the submitted theorem \code{problem\_witness\_cutoff\_match} proves a uniform comparison over every site \(i\) in that fixed scan:
+\[
+ \left|
+ G\,D(h,jN,i)-\left|F_{65536}(-4096j,i_0/m)\right|
+ \right|\le 1/32.
+\]
+Here \(G\) is the source-defined normalization and \(D\) is the native amplitude detector (its maxima also maximize squared amplitude). The negative reference times in this statement are handled by the separate witness proof; the positive-time inequality above is not directly assumed at negative times.
+ 
+\section{A moving maximum and a fixed center}
+The theorem \code{problem\_explicit\_witness} establishes three simultaneous facts for this same packet:
+\begin{enumerate}
+\item Its intensity weight is strictly positive.
+\item For every direction and every native tick, its intensity center equals its initial center.
+\item There exist detector-maximizing scan sites \(p_0,p_1,p_2\) at ticks \(0,N,2N\) satisfying
+\[
+ \frac{(p_2)_0-2(p_1)_0+(p_0)_0}{(Nh)^2}>0.
+\]
+\end{enumerate}
+This is an explicit positive second difference of the peak at three sampled times, while the intensity center remains stationary. The maximum is constrained to the prescribed finite scan. No uniqueness of the maximizing site or continuous-time acceleration law is implied.
+ 
+\section{Interpretation and limitations}
+An intensity center averages the full packet; a maximum selects its brightest location. Interference can change the brightest location without translating the averaged packet. This example connects a cubic-phase comparison, finite-aperture control, and a native discrete detector certificate. The theorem is about one specified prepared free-sector witness, not necessarily all initial spectra or an arbitrary nonlinear coupled evolution. It does not prove that a particle accelerates without a force, that a measured packet must follow exactly a parabola, or that an ideal infinite-aperture Airy wave carries a physical finite total weight.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{AiryWavePackets-illustration.png}
+\caption{Original mathematical illustration. No experimental data are shown. See the scope notes on the figure.}
+\end{figure}
+\section{Formal source and reproducibility}
+The result is described against \href{https://github.com/LeanPool/lean-pool/pull/1768}{LeanPool submission \#1768}; was open and unmerged at preprint publication. The exact submitted revision is \url{https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed}. See \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Submission.lean}{\texttt{Submission.lean}} for the public formal statements, and the following immutable source files for the derivation:
+\begin{itemize}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Profile.lean}{\texttt{Profile.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Aperture.lean}{\texttt{Aperture.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Center.lean}{\texttt{Center.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Detector.lean}{\texttt{Detector.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Witness.lean}{\texttt{Witness.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/WitnessCertificate.lean}{\texttt{WitnessCertificate.lean}}
+\end{itemize}
+Owner repository: \href{https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab}{public owner source}. The owner revision is explicitly recorded in the submitted formalization metadata. The linked Submission.lean file records the submitted public theorem statements for traceability, not an independently verified package. No independent build or experimental validation is claimed by this manuscript.
+ 
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. The manuscript and formal source are intended for technical scrutiny; no claim of empirical validation is made. This preprint is not peer reviewed. The LeanPool submission remains under review at publication; subsequent changes may alter the formal source. The text and illustrations are licensed CC BY-NC-ND 4.0.
+\begin{thebibliography}{9}
+\bibitem{comparison} M. V. Berry and N. L. Balazs, Nonspreading wave packets, American Journal of Physics 47 (1979), \href{https://doi.org/10.1119/1.11855}{doi:10.1119/1.11855}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/lean-pool/blob/f6d88ac18c3239cdce83b8aefd25cec467280fed/LeanPool/C19Airy/Submission.lean}{formal submission, exact revision}, 2026. Review pending at publication.
+\end{thebibliography}
+\end{document}
