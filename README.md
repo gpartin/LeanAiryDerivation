@@ -19,10 +19,10 @@ The proof bounds the difference between the exact native Fourier readout and the
 
 Run `python -X utf8 verify.py` with the Lean toolchain from `lean-toolchain`. The audit loads the entire owner library and inspects every compiled owner declaration. Its foundation allowlist is `propext`, `Classical.choice`, and `Quot.sound`.
 
-C19Core is pinned at `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. Ehrenfest is pinned at `049346ea26f5c6586df445a10e1ab30d898239d9`. The derivation is analytical and uses no simulations.
+C19Core is pinned at `0604380407f4bf6806e378802ae226bcc0826383`. Ehrenfest is pinned at `2eb46302bfcd9a310312a8da2253eae2bb25d1e1`. The derivation is analytical and uses no simulations.
 
 ## Research preprint
 
 - [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766904) and [concept DOI](https://doi.org/10.5281/zenodo.25766903).
 - [Manuscript archive](paper/README.md).
-- [LeanPool submission #1768](https://github.com/LeanPool/lean-pool/pull/1768) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.
+- [LeanPool accepted proof #1768](https://github.com/LeanPool/lean-pool/pull/1768) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed). The submission was open at first publication and was merged on December 31, 2026. [Exact accepted snapshot](https://github.com/LeanPool/lean-pool/tree/da266647343fef24afa636adace7e0e2ff1b2c6f/LeanPool/C19Airy); [maintainer backport and scope](LEANPOOL_ACCEPTANCE.md). LeanPool acceptance is not journal peer review or experimental confirmation.

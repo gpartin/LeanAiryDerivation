@@ -5,7 +5,7 @@
 - [Published version DOI](https://doi.org/10.5281/zenodo.25766904)
 - [Stable concept DOI](https://doi.org/10.5281/zenodo.25766903)
 - [PDF](AiryWavePackets.pdf), [LaTeX source](AiryWavePackets.tex), and [original illustration](AiryWavePackets-illustration.png)
-- [LeanPool submission #1768](https://github.com/LeanPool/lean-pool/pull/1768) (open and unmerged at publication; not peer reviewed)
+- [LeanPool submission #1768](https://github.com/LeanPool/lean-pool/pull/1768) (open at first publication; merged December 31, 2026; not journal peer reviewed). [Exact accepted snapshot](https://github.com/LeanPool/lean-pool/tree/da266647343fef24afa636adace7e0e2ff1b2c6f/LeanPool/C19Airy); [current acceptance and attribution note](../LEANPOOL_ACCEPTANCE.md).
 - [Exact submitted source](https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed)
 - [Owner source reference](https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab)
 
