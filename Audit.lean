@@ -27,3 +27,8 @@ run_cmd do
 #print axioms C19Airy.native_parabolic_root
 #print axioms C19Airy.witness_cutoff_match
 #print axioms C19Airy.explicit_witness
+
+#print axioms C19Airy.airyProfile_eq_tauCeti
+#print axioms C19Airy.freeTruncation_tauCeti_error
+#print axioms C19Airy.witness_tauCeti_match
+#print axioms C19Airy.airyAi_bright_at_origin
