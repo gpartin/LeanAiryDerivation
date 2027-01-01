@@ -32,3 +32,25 @@ run_cmd do
 #print axioms C19Airy.freeTruncation_tauCeti_error
 #print axioms C19Airy.witness_tauCeti_match
 #print axioms C19Airy.airyAi_bright_at_origin
+
+run_cmd do
+  let env ← getEnv
+  let checks := [
+    (``C19Airy.airyProfile_eq_tauCeti,
+      [``C19Airy.truncatedAiry_tendsto, ``TauCeti.airyAi_cos_integral]),
+    (``C19Airy.witness_tauCeti_match,
+      [``C19Airy.witness_cutoff_match, ``C19Airy.airyProfile_eq_tauCeti])]
+  for (root, deps) in checks do
+    let mut seen : NameSet := {}
+    let mut queue := [root]
+    while !queue.isEmpty do
+      let decl := queue.head!
+      queue := queue.tail!
+      if seen.contains decl then continue
+      seen := seen.insert decl
+      if let some info := env.find? decl then
+        for k in info.getUsedConstantsAsSet do
+          if !seen.contains k then queue := k :: queue
+    for dep in deps do
+      unless seen.contains dep do throwError "{root} missing independent target dependency {dep}"
+    logInfo m!"Checked independent target dependencies of {root}"

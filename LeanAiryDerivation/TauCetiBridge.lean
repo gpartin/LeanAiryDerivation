@@ -62,8 +62,9 @@ theorem truncatedAiry_cosine (R y : ℝ) :
     (a := (0 : ℝ)) (b := R)
   simp only [neg_zero] at hflip
   rw [← hflip]
-  rw [← intervalIntegral.integral_add ((hc.comp continuous_neg).intervalIntegrable 0 R)
-    (hc.intervalIntegrable 0 R)]
+  have hneg : IntervalIntegrable (fun q : ℝ => airyKernel y (-q)) volume 0 R :=
+    (hc.comp continuous_neg).intervalIntegrable 0 R
+  rw [← intervalIntegral.integral_add hneg (hc.intervalIntegrable 0 R)]
   simp_rw [airy_kernel_pair]
   rw [intervalIntegral.integral_ofReal, intervalIntegral.integral_const_mul]
 
@@ -115,9 +116,9 @@ theorem airyAi_bright_at_origin : (1/2 : ℝ) < 2 * Real.pi * Real.airyAi 0 := b
 /-- Quantitative independent Ai prediction at the same three native ticks,
 using the existing certified finite aperture and the actual detector gain. -/
 theorem witness_tauCeti_match (j : Fin 3) (i : CubicSite) (hi : i ∈ witnessScan) :
-    |witnessGain*detector witnessDt witnessPacket (j.val*witnessStride) i -
+    abs (witnessGain*detector witnessDt witnessPacket (j.val*witnessStride) i -
       2 * Real.pi * |Real.airyAi
-        (markerCoordinate 0 witnessScale i - (airyCadence*j.val)^2)| | ≤ 1/16 := by
+        (markerCoordinate 0 witnessScale i - (airyCadence*j.val)^2)|) ≤ 1/16 := by
   have ht : 0 ≤ airyCadence*(j.val : ℝ) := by unfold airyCadence; positivity
   have ht' : airyCadence*(j.val : ℝ) ≤ 8192 := by fin_cases j <;> norm_num [airyCadence]
   have hcut := explicit_cutoff_readout ht ht' (witness_scan_bound i hi)
@@ -130,4 +131,3 @@ theorem witness_tauCeti_match (j : Fin 3) (i : CubicSite) (hi : i ∈ witnessSca
 
 end
 end C19Airy
-
